@@ -1,7 +1,7 @@
 # NetToGXSim2
 
 **Mitsubishi GX Works 2 Simulator Network Protocol Bridge**  
-*Version 0.6.0 | Developed by Ismail Lowkey*
+*Version 0.7.0 | Developed by Ismail Lowkey*
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x86%20%7C%20x64-blue.svg)]()
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.7.2-purple.svg)]()
@@ -215,7 +215,7 @@ create_installer.bat
 
 - **Developer**: Ismail Lowkey
 - **Repository**: [ismaillowkey/Mitsubishi-NetToGXSim2](https://github.com/ismaillowkey/Mitsubishi-NetToGXSim2)
-- **Version**: 0.6.0
+- **Version**: 0.7.0
 
 ---
 

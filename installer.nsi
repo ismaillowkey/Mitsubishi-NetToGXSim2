@@ -1,6 +1,6 @@
 ; ==============================================================================
 ; NSIS Script: NetToGXSim2 Installer
-; Version: 0.6.0
+; Version: 0.7.0
 ; Developed by: Ismail Lowkey
 ; ==============================================================================
 
@@ -12,11 +12,14 @@
 ; --------------------------------------------------
 !define PRODUCT_NAME "NetToGXSim2 by Ismail Lowkey"
 !define PRODUCT_SHORT_NAME "NetToGXSim2"
-!define PRODUCT_VERSION "0.6.0"
+!define PRODUCT_VERSION "0.7.0"
 !define PRODUCT_PUBLISHER "Ismail Lowkey"
 !define MAIN_EXE "NetToGXSim2.Wpf.exe"
 !define REG_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\NetToGXSim2"
 !define OLD_REG_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\GX2Bridge"
+!define OPC_PROGID "NetToGXSim2.OPCServer.DA"
+!define OPC_CLSID "{D593E2B8-8E3A-4F66-9E4B-8E62C8894DA1}"
+!define OPC_DESC "NetToGXSim2 Mitsubishi GX Simulator 2 OPC DA Server"
 
 Name "${PRODUCT_NAME}"
 OutFile "Setup_NetToGXSim2_v${PRODUCT_VERSION}.exe"
@@ -110,6 +113,45 @@ Section "MainSection" SEC01
     IntFmt $0 "0x%08X" $0
     WriteRegDWORD HKLM "${REG_KEY}" "EstimatedSize" "$0"
 
+    ; ----------------------------------------------
+    ; Register OPC DA Server in 32-bit and 64-bit Registry
+    ; ----------------------------------------------
+    SetRegView 32
+    WriteRegStr HKLM "Software\Classes\${OPC_PROGID}" "" "${OPC_DESC}"
+    WriteRegStr HKLM "Software\Classes\${OPC_PROGID}\CLSID" "" "${OPC_CLSID}"
+    WriteRegStr HKLM "Software\Classes\${OPC_PROGID}\OPC" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}" "" "${OPC_DESC}"
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}" "AppID" "${OPC_CLSID}"
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\ProgID" "" "${OPC_PROGID}"
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\LocalServer32" "" '"$INSTDIR\${MAIN_EXE}"'
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{63D5F432-CFE4-11d1-B2C8-0060083BA1FB}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{63D5F430-CFE4-11d1-B2C8-0060083BA1FB}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{CC54E38A-DB8C-11d2-AB76-00805F77D1E1}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{63AE88B3-2331-11d1-B3E6-0060975CE62B}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{63AE88B2-2331-11d1-B3E6-0060975CE62B}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{CC603642-66D7-48f1-B69A-B625E73652D7}" "" ""
+    WriteRegStr HKLM "Software\Classes\AppID\${OPC_CLSID}" "" "${OPC_DESC}"
+    WriteRegDWORD HKLM "Software\Classes\AppID\${OPC_CLSID}" "AuthenticationLevel" 1
+    WriteRegStr HKLM "Software\Classes\AppID\${OPC_CLSID}" "RunAs" "Interactive User"
+
+    SetRegView 64
+    WriteRegStr HKLM "Software\Classes\${OPC_PROGID}" "" "${OPC_DESC}"
+    WriteRegStr HKLM "Software\Classes\${OPC_PROGID}\CLSID" "" "${OPC_CLSID}"
+    WriteRegStr HKLM "Software\Classes\${OPC_PROGID}\OPC" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}" "" "${OPC_DESC}"
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}" "AppID" "${OPC_CLSID}"
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\ProgID" "" "${OPC_PROGID}"
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\LocalServer32" "" '"$INSTDIR\${MAIN_EXE}"'
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{63D5F432-CFE4-11d1-B2C8-0060083BA1FB}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{63D5F430-CFE4-11d1-B2C8-0060083BA1FB}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{CC54E38A-DB8C-11d2-AB76-00805F77D1E1}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{63AE88B3-2331-11d1-B3E6-0060975CE62B}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{63AE88B2-2331-11d1-B3E6-0060975CE62B}" "" ""
+    WriteRegStr HKLM "Software\Classes\CLSID\${OPC_CLSID}\Implemented Categories\{CC603642-66D7-48f1-B69A-B625E73652D7}" "" ""
+    WriteRegStr HKLM "Software\Classes\AppID\${OPC_CLSID}" "" "${OPC_DESC}"
+    WriteRegDWORD HKLM "Software\Classes\AppID\${OPC_CLSID}" "AuthenticationLevel" 1
+    WriteRegStr HKLM "Software\Classes\AppID\${OPC_CLSID}" "RunAs" "Interactive User"
+
     ; Notify Windows Explorer to refresh icon cache immediately
     System::Call 'shell32.dll::SHChangeNotify(i, i, i, i) v (0x08000000, 0, 0, 0)'
 SectionEnd
@@ -139,6 +181,19 @@ Section "Uninstall"
     ; Remove Registry Keys
     DeleteRegKey HKLM "${REG_KEY}"
     DeleteRegKey HKLM "${OLD_REG_KEY}"
+
+    ; Remove OPC DA Server Registry Keys
+    SetRegView 32
+    DeleteRegKey HKLM "Software\Classes\${OPC_PROGID}"
+    DeleteRegKey HKLM "Software\Classes\CLSID\${OPC_CLSID}"
+    DeleteRegKey HKLM "Software\Classes\AppID\${OPC_CLSID}"
+    DeleteRegKey HKLM "Software\Classes\AppID\${MAIN_EXE}"
+
+    SetRegView 64
+    DeleteRegKey HKLM "Software\Classes\${OPC_PROGID}"
+    DeleteRegKey HKLM "Software\Classes\CLSID\${OPC_CLSID}"
+    DeleteRegKey HKLM "Software\Classes\AppID\${OPC_CLSID}"
+    DeleteRegKey HKLM "Software\Classes\AppID\${MAIN_EXE}"
 
     ; Refresh icon cache on uninstall
     System::Call 'shell32.dll::SHChangeNotify(i, i, i, i) v (0x08000000, 0, 0, 0)'

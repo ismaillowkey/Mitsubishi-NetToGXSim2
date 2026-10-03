@@ -4,9 +4,10 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="NetToGXSim2 v0.6.0 - Mitsubishi GX Works 2 Simulator Network Bridge by Ismail Lowkey" 
+        Title="NetToGXSim2 v0.7.0 - Mitsubishi GX Works 2 Simulator Network Bridge by Ismail Lowkey" 
         Icon="pack://application:,,,/NetToGXSim2.Wpf;component/Resources/app_icon.ico"
         Height="700" Width="1100"
+        WindowState="Maximized"
         WindowStartupLocation="CenterScreen"
         Background="#F1F5F9" Foreground="#0F172A">
 
@@ -125,7 +126,7 @@
 
                 <!-- Left: Application Info -->
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="NetToGXSim2 v0.6.0" FontSize="11" FontWeight="SemiBold" Foreground="#64748B"/>
+                    <TextBlock Text="NetToGXSim2 v0.7.0" FontSize="11" FontWeight="SemiBold" Foreground="#64748B"/>
                     <TextBlock Text=" • Mitsubishi GX Works 2 Network Bridge" FontSize="11" Foreground="#94A3B8" Margin="4,0,0,0"/>
                 </StackPanel>
 
@@ -161,7 +162,7 @@
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="NetToGXSim2" FontSize="21" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,10,0"/>
                                 <Border Background="#E0F2FE" CornerRadius="6" Padding="8,2" VerticalAlignment="Center" Margin="0,0,6,0">
-                                    <TextBlock Text="v0.6.0" FontSize="11" FontWeight="Bold" Foreground="#0369A1" />
+                                    <TextBlock Text="v0.7.0" FontSize="11" FontWeight="Bold" Foreground="#0369A1" />
                                 </Border>
                                 <Border Background="#F1F5F9" CornerRadius="6" Padding="8,2" VerticalAlignment="Center" Margin="0,0,6,0">
                                     <TextBlock Text="by Ismail Lowkey" FontSize="11" FontWeight="SemiBold" Foreground="#475569" />
@@ -177,7 +178,8 @@
                     <!-- Status Badges & Controls -->
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                         <!-- GX Sim Status -->
-                        <Border CornerRadius="20" Padding="14,6" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1">
+                        <Border CornerRadius="20" Padding="14,6" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1"
+                                ToolTip="Connection Guide:&#x0a;1. Open GX Works 2 (Series: FXCPU, Type: FX3U)&#x0a;2. Create ladder program&#x0a;3. Menu 'Debug' -> 'Start/Stop Simulation'">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <Ellipse x:Name="SimStatusLed" Width="10" Height="10" Fill="#EF4444" Margin="0,0,8,0" />
                                 <TextBlock x:Name="TxtSimStatus" Text="GX Sim 2: Offline" FontSize="12" FontWeight="Bold" Foreground="#475569" />
@@ -199,114 +201,298 @@
                 </Grid>
             </Border>
 
-            <!-- Row 1: SERVER INSTANCES CONTROL CARD & ARCHITECTURE OVERVIEW -->
-            <Border Grid.Row="1" Background="#FFFFFF" CornerRadius="12" Padding="18,12" Margin="0,0,0,10" BorderBrush="#E2E8F0" BorderThickness="1">
+            <!-- Row 1: WORKFLOW & DATA CONNECTION ARCHITECTURE (Full-Width Visual Flow & Dual Protocol Hub) -->
+            <Border Grid.Row="1" Background="#F0F9FF" CornerRadius="12" Padding="14,10" Margin="0,0,0,10" BorderBrush="#BAE6FD" BorderThickness="1.5">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <!-- Col 0: WORKFLOW GX-WORKS 2 (Left Section) -->
+                        <ColumnDefinition Width="260"/>
+                        <!-- Col 1: DATA CONNECTION ARCHITECTURE (Right White Card) -->
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- LEFT COLUMN: WORKFLOW GX-WORKS 2 -->
+                    <StackPanel Grid.Column="0" Margin="0,0,12,0" VerticalAlignment="Center">
+                        <!-- Header -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <Border Background="#E0F2FE" BorderBrush="#BAE6FD" BorderThickness="1" CornerRadius="4" Width="20" Height="20" Margin="0,0,8,0">
+                                <TextBlock Text="🗂" FontSize="11" Foreground="#0284C7" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="WORKFLOW GX-WORKS 2" FontSize="11.5" FontWeight="Bold" Foreground="#0369A1" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Step 1 -->
+                        <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,4.5" Margin="0,0,0,5">
+                            <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="#1E293B">
+                                <Run Text="1. Open " FontWeight="SemiBold" Foreground="#0284C7"/><Run Text="GX Work 2, create project with "/><Run Text="FX3U" FontWeight="Bold"/><Run Text="."/>
+                            </TextBlock>
+                        </Border>
+
+                        <!-- Step 2 -->
+                        <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,4.5" Margin="0,0,0,5">
+                            <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="#1E293B">
+                                <Run Text="2. Create " FontWeight="SemiBold" Foreground="#0284C7"/><Run Text="ladder program."/>
+                            </TextBlock>
+                        </Border>
+
+                        <!-- Step 3 -->
+                        <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,4.5" Margin="0,0,0,5">
+                            <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="#1E293B">
+                                <Run Text="3. Menu " FontWeight="SemiBold" Foreground="#0284C7"/><Run Text="Debug" FontWeight="Bold" Foreground="#0284C7"/><Run Text=" ➔ "/><Run Text="Start/Stop Simulation" FontWeight="Bold" Foreground="#0284C7"/><Run Text="."/>
+                            </TextBlock>
+                        </Border>
+
+                        <!-- Step 4 -->
+                        <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,4.5" Margin="0,0,0,5">
+                            <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="#16A34A" FontWeight="SemiBold">
+                                <Run Text="4. NetToGXSim2 " Foreground="#16A34A"/><Run Text="already connected." FontWeight="Bold" Foreground="#16A34A"/>
+                            </TextBlock>
+                        </Border>
+
+                        <!-- Step 5 -->
+                        <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,4.5">
+                            <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="#1E293B">
+                                <Run Text="5. Edit ladder: " FontWeight="SemiBold" Foreground="#D97706"/><Run Text="stop simulator" FontWeight="Bold" Foreground="#DC2626"/><Run Text=", edit &amp; "/><Run Text="start simulator" FontWeight="Bold" Foreground="#0284C7"/><Run Text=" again."/>
+                            </TextBlock>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- RIGHT COLUMN: DATA CONNECTION ARCHITECTURE (White Box with Blue Border) -->
+                    <Border Grid.Column="1" Background="#FFFFFF" BorderBrush="#BAE6FD" BorderThickness="1.5" CornerRadius="10" Padding="14,10">
                         <Grid>
-                            <Grid.ColumnDefinitions>
-                                <!-- Left side: MC Servers configuration -->
-                                <ColumnDefinition Width="Auto" MinWidth="360"/>
-                                <!-- Divider -->
-                                <ColumnDefinition Width="28"/>
-                                <!-- Right side: Architecture flow diagram -->
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <!-- Header Row with Title and Server Controls -->
+                                <RowDefinition Height="Auto"/>
+                                <!-- Diagram Row -->
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
 
-                            <!-- Left: Servers Control -->
-                            <StackPanel Grid.Column="0">
-                                <TextBlock Text="MC PROTOCOL SERVERS" FontSize="11" FontWeight="Bold" Foreground="#0284C7" Margin="0,0,0,10"/>
+                            <!-- Row 0: Architecture Header & Quick Server Controls -->
+                            <Grid Grid.Row="0" Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
 
-                                <!-- Server 1 (Top): MC TCP Binary Server - Default Port 5000 (Started by default) -->
-                                <Grid Margin="0,0,0,8">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="75"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
+                                <!-- Header Title -->
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Background="#E0F2FE" BorderBrush="#BAE6FD" BorderThickness="1" CornerRadius="4" Width="18" Height="18" Margin="0,0,6,0">
+                                        <TextBlock Text="🔁" FontSize="10" Foreground="#0284C7" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="DATA CONNECTION ARCHITECTURE" FontSize="11" FontWeight="Bold" Foreground="#0369A1" VerticalAlignment="Center"/>
+                                    <TextBlock Text=" — GX-Simulator Bridge &amp; Dual Protocol Hub" FontSize="10.5" Foreground="#64748B" VerticalAlignment="Center"/>
+                                </StackPanel>
 
-                                    <Ellipse x:Name="Server1Led" Width="10" Height="10" Fill="#22C55E" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="MC TCP Binary Server:" FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center" Grid.Column="1" Margin="0,0,10,0"/>
-                                    <TextBlock Text="Port:" FontSize="11.5" Foreground="#64748B" Margin="0,0,6,0" VerticalAlignment="Center" Grid.Column="2"/>
-                                    <TextBox x:Name="TxtPortServer1" Text="5000" FontSize="12" FontWeight="SemiBold" Padding="4,3" VerticalAlignment="Center" Grid.Column="3" TextAlignment="Center" BorderBrush="#CBD5E1" IsEnabled="False"/>
-                                    <Button x:Name="BtnToggleServer1" Content="Stop" Width="64" Height="26" Margin="10,0,0,0" Grid.Column="4" Style="{StaticResource ModernButton}" Click="BtnToggleServer1_Click"/>
-                                </Grid>
+                                <!-- Right: Quick Server Status & Controls -->
+                                <Border Grid.Column="1" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="8,3" VerticalAlignment="Center">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <!-- MC TCP Binary Server -->
+                                        <Ellipse x:Name="Server1Led" Width="8" Height="8" Fill="#22C55E" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="MC TCP:" FontSize="10" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                        <TextBox x:Name="TxtPortServer1" Text="5000" FontSize="10" FontWeight="SemiBold" Padding="2,1" VerticalAlignment="Center" Width="42" TextAlignment="Center" BorderBrush="#CBD5E1" IsEnabled="False"/>
+                                        <Button x:Name="BtnToggleServer1" Content="Stop" Width="42" Height="20" Margin="5,0,10,0" Style="{StaticResource ModernButton}" FontSize="9.5" Padding="0" Click="BtnToggleServer1_Click"/>
 
-                                <Separator Background="#F1F5F9" Margin="0,2,0,8"/>
+                                        <Rectangle Width="1" Height="12" Fill="#CBD5E1" Margin="0,0,10,0" VerticalAlignment="Center"/>
 
-                                <!-- Server 2 (Bottom): MC UDP Binary Server - Default Port 6000 (Stopped by default) -->
-                                <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                        <ColumnDefinition Width="75"/>
-                                        <ColumnDefinition Width="Auto"/>
-                                    </Grid.ColumnDefinitions>
-
-                                    <Ellipse x:Name="Server2Led" Width="10" Height="10" Fill="#94A3B8" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="MC UDP Binary Server:" FontSize="12.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center" Grid.Column="1" Margin="0,0,10,0"/>
-                                    <TextBlock Text="Port:" FontSize="11.5" Foreground="#64748B" Margin="0,0,6,0" VerticalAlignment="Center" Grid.Column="2"/>
-                                    <TextBox x:Name="TxtPortServer2" Text="6000" FontSize="12" FontWeight="SemiBold" Padding="4,3" VerticalAlignment="Center" Grid.Column="3" TextAlignment="Center" BorderBrush="#CBD5E1" IsEnabled="True"/>
-                                    <Button x:Name="BtnToggleServer2" Content="Start" Width="64" Height="26" Margin="10,0,0,0" Grid.Column="4" Style="{StaticResource ModernButton}" Click="BtnToggleServer2_Click"/>
-                                </Grid>
-                            </StackPanel>
-
-                            <!-- Vertical Divider -->
-                            <Rectangle Grid.Column="1" Width="1" Fill="#E2E8F0" Margin="12,2,12,2" HorizontalAlignment="Center"/>
-
-                            <!-- Right: Architecture Overview Flow Diagram (Native Boxes & Text) -->
-                            <Border Grid.Column="2" Background="#F8FAFC" CornerRadius="8" BorderBrush="#E2E8F0" BorderThickness="1" Padding="8,6" VerticalAlignment="Center">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                    <!-- Left: GX Works 2 & GX Simulator 2 -->
-                                    <StackPanel VerticalAlignment="Center" Width="115">
-                                        <Border Background="#FFFFFF" BorderBrush="#94A3B8" BorderThickness="1.5" CornerRadius="6" Padding="6,5" Margin="0,0,0,6">
-                                            <TextBlock Text="GX Works 2" FontWeight="Bold" FontSize="11.5" Foreground="#0F172A" HorizontalAlignment="Center"/>
-                                        </Border>
-                                        <Border Background="#FFFFFF" BorderBrush="#94A3B8" BorderThickness="1.5" CornerRadius="6" Padding="6,5">
-                                            <TextBlock Text="GX Simulator 2" FontWeight="Bold" FontSize="11.5" Foreground="#0F172A" HorizontalAlignment="Center"/>
-                                        </Border>
+                                        <!-- MC UDP Binary Server -->
+                                        <Ellipse x:Name="Server2Led" Width="8" Height="8" Fill="#94A3B8" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="MC UDP:" FontSize="10" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                        <TextBox x:Name="TxtPortServer2" Text="6000" FontSize="10" FontWeight="SemiBold" Padding="2,1" VerticalAlignment="Center" Width="42" TextAlignment="Center" BorderBrush="#CBD5E1" IsEnabled="True"/>
+                                        <Button x:Name="BtnToggleServer2" Content="Start" Width="42" Height="20" Margin="5,0,0,0" Style="{StaticResource ModernButton}" FontSize="9.5" Padding="0" Click="BtnToggleServer2_Click"/>
                                     </StackPanel>
+                                </Border>
+                            </Grid>
 
-                                    <!-- Arrow to Bridge -->
-                                    <StackPanel VerticalAlignment="Center" Margin="8,0">
-                                        <TextBlock Text="⇄" FontSize="18" FontWeight="Bold" Foreground="#0284C7" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="COM" FontSize="8.5" FontWeight="Bold" Foreground="#64748B" HorizontalAlignment="Center"/>
-                                    </StackPanel>
+                            <!-- Row 1: Flow Diagram Area (Spans Horizontally) -->
+                            <Grid Grid.Row="1" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <!-- Col 0: Left Cards (GX Works 2 & GX Simulator 2) -->
+                                    <ColumnDefinition Width="Auto"/>
+                                    <!-- Col 1: Connector (Direct RAM Scan) -->
+                                    <ColumnDefinition Width="Auto"/>
+                                    <!-- Col 2: Center Card (NetToGXSim2 Bridge) -->
+                                    <ColumnDefinition Width="Auto"/>
+                                    <!-- Col 3: Connector (Dual Output Lines) -->
+                                    <ColumnDefinition Width="Auto"/>
+                                    <!-- Col 4: Right Cards (HMI/SCADA & OPC DA Classic Clients) -->
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
 
-                                    <!-- Center: NetToGXSim2 -->
-                                    <Border Background="#0284C7" BorderBrush="#0369A1" BorderThickness="1.5" CornerRadius="8" Padding="12,10" VerticalAlignment="Center" MinWidth="105">
-                                        <StackPanel HorizontalAlignment="Center">
-                                            <TextBlock Text="NetToGXSim2" FontWeight="Bold" FontSize="13" Foreground="White" HorizontalAlignment="Center"/>
-                                            <TextBlock Text="App Bridge" FontSize="10" FontWeight="SemiBold" Foreground="#BAE6FD" HorizontalAlignment="Center" Margin="0,2,0,0"/>
-                                        </StackPanel>
+                                <!-- COL 0: Left Cards (GX Works 2 & GX Simulator 2) -->
+                                <StackPanel Grid.Column="0" VerticalAlignment="Center" Width="170">
+                                    <!-- Card Top: GX Works 2 -->
+                                    <Border Background="#F0FDF4" BorderBrush="#86EFAC" BorderThickness="1.5" CornerRadius="10" Padding="10,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="32"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Width="26" Height="26" Background="#DCFCE7" CornerRadius="6" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="💻" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="GX Works 2" FontWeight="Bold" FontSize="12.5" Foreground="#15803D"/>
+                                                <TextBlock Text="Mitsubishi Ladder IDE" FontSize="9.5" Foreground="#64748B" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
                                     </Border>
 
-                                    <!-- Arrow to Clients -->
-                                    <StackPanel VerticalAlignment="Center" Margin="8,0">
-                                        <TextBlock Text="⇄" FontSize="18" FontWeight="Bold" Foreground="#0284C7" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="TCP / UDP" FontSize="8.5" FontWeight="Bold" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                    <!-- Pill: Simulation Mode -->
+                                    <Border Background="#E0F2FE" BorderBrush="#BAE6FD" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Center" Margin="0,5,0,5">
+                                        <TextBlock Text="▼ Simulation Mode" FontSize="9" FontWeight="SemiBold" Foreground="#0284C7"/>
+                                    </Border>
+
+                                    <!-- Card Bottom: GX Simulator 2 -->
+                                    <Border Background="#FFFBEB" BorderBrush="#FCD34D" BorderThickness="1.5" CornerRadius="10" Padding="10,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="32"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Width="26" Height="26" Background="#FEF3C7" CornerRadius="6" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="🔲" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="GX Simulator 2" FontWeight="Bold" FontSize="12.5" Foreground="#B45309"/>
+                                                <TextBlock Text="FXSimRun2.exe (32-bit)" FontSize="9.5" Foreground="#64748B" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+
+                                <!-- COL 1: Connector 1 (Direct RAM Scan) -->
+                                <Grid Grid.Column="1" VerticalAlignment="Center" Margin="12,0" Width="130">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Pill on top -->
+                                    <Border Grid.Row="0" Background="#F0F9FF" BorderBrush="#BAE6FD" BorderThickness="1" CornerRadius="10" Padding="8,2" HorizontalAlignment="Center" Margin="0,0,0,4">
+                                        <TextBlock Text="Direct RAM Scan" FontSize="9.5" FontWeight="Bold" Foreground="#0284C7"/>
+                                    </Border>
+
+                                    <!-- Dashed Line with bidirectional arrows -->
+                                    <Grid Grid.Row="1" Height="14" VerticalAlignment="Center">
+                                        <Line X1="7" Y1="7" X2="123" Y2="7" Stroke="#0284C7" StrokeThickness="2.5" StrokeDashArray="4 2" VerticalAlignment="Center"/>
+                                        <Polygon Points="0,7 8,3 8,11" Fill="#0284C7" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                        <Polygon Points="8,7 0,3 0,11" Fill="#0284C7" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+
+                                    <!-- Subtitle under line -->
+                                    <TextBlock Grid.Row="2" Text="Process Memory (0x0051DFAC)" FontSize="8.5" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,3,0,0"/>
+                                </Grid>
+
+                                <!-- COL 2: Center Card (NetToGXSim2 Bridge) -->
+                                <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#2563EB" BorderThickness="2" CornerRadius="14" Padding="14,12" Width="210" VerticalAlignment="Center">
+                                    <StackPanel HorizontalAlignment="Center">
+                                        <!-- Center Header with Icon -->
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,2">
+                                            <Border Width="22" Height="22" CornerRadius="11" Background="#2563EB" Margin="0,0,7,0">
+                                                <TextBlock Text="⚡" FontSize="12" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <TextBlock Text="NetToGXSim2 Bridge" FontWeight="Bold" FontSize="13.5" Foreground="#1D4ED8" VerticalAlignment="Center"/>
+                                        </StackPanel>
+
+                                        <TextBlock Text="Mitsubishi Memory Engine" FontSize="9.5" Foreground="#64748B" HorizontalAlignment="Center" Margin="0,0,0,8"/>
+
+                                        <!-- Pill 1: MC Protocol -->
+                                        <Border Background="#EFF6FF" BorderBrush="#BFDBFE" BorderThickness="1.5" CornerRadius="8" Padding="8,5" Margin="0,0,0,5" HorizontalAlignment="Stretch">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <TextBlock Text="🌐" FontSize="10" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="MC Protocol TCP/UDP :5000" FontSize="10" FontWeight="Bold" Foreground="#1D4ED8"/>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Pill 2: OPC DA Classic -->
+                                        <Border Background="#FAF5FF" BorderBrush="#E9D5FF" BorderThickness="1.5" CornerRadius="8" Padding="8,5" HorizontalAlignment="Stretch">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                                <TextBlock Text="🏛️" FontSize="10" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                <TextBlock Text="OPC DA 2.05a Classic" FontSize="10" FontWeight="Bold" Foreground="#7E22CE"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- COL 3: Connector 2 (Dual Output Lines) -->
+                                <Grid Grid.Column="3" VerticalAlignment="Center" Margin="12,0" Width="120">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="16"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Top Line (MC Protocol Green) -->
+                                    <StackPanel Grid.Row="0" HorizontalAlignment="Stretch">
+                                        <Border Background="#DCFCE7" BorderBrush="#86EFAC" BorderThickness="1" CornerRadius="8" Padding="6,2" HorizontalAlignment="Center" Margin="0,0,0,2">
+                                            <TextBlock Text="MC Port 5000/6000" FontSize="9" FontWeight="Bold" Foreground="#15803D"/>
+                                        </Border>
+                                        <Grid Height="10" VerticalAlignment="Center">
+                                            <Line X1="0" Y1="5" X2="111" Y2="5" Stroke="#16A34A" StrokeThickness="2.5" VerticalAlignment="Center"/>
+                                            <Polygon Points="111,1 120,5 111,9" Fill="#16A34A" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
                                     </StackPanel>
 
-                                    <!-- Right: SCADA, OPC, Node-RED, HMI -->
-                                    <UniformGrid Columns="2" Rows="2" VerticalAlignment="Center" Width="165">
-                                        <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1.5" CornerRadius="6" Padding="6,5" Margin="2">
-                                            <TextBlock Text="SCADA" FontWeight="Bold" FontSize="11" Foreground="#0F172A" HorizontalAlignment="Center"/>
+                                    <!-- Spacing -->
+                                    <Grid Grid.Row="1"/>
+
+                                    <!-- Bottom Line (OPC DA Purple) -->
+                                    <StackPanel Grid.Row="2" HorizontalAlignment="Stretch">
+                                        <Border Background="#F3E8FF" BorderBrush="#D8B4FE" BorderThickness="1" CornerRadius="8" Padding="6,2" HorizontalAlignment="Center" Margin="0,0,0,2">
+                                            <TextBlock Text="OPC DA (COM)" FontSize="9" FontWeight="Bold" Foreground="#7E22CE"/>
                                         </Border>
-                                        <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1.5" CornerRadius="6" Padding="6,5" Margin="2">
-                                            <TextBlock Text="OPC" FontWeight="Bold" FontSize="11" Foreground="#0F172A" HorizontalAlignment="Center"/>
-                                        </Border>
-                                        <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1.5" CornerRadius="6" Padding="6,5" Margin="2">
-                                            <TextBlock Text="Node-RED" FontWeight="Bold" FontSize="10.5" Foreground="#0F172A" HorizontalAlignment="Center"/>
-                                        </Border>
-                                        <Border Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1.5" CornerRadius="6" Padding="6,5" Margin="2">
-                                            <TextBlock Text="HMI" FontWeight="Bold" FontSize="11" Foreground="#0F172A" HorizontalAlignment="Center"/>
-                                        </Border>
-                                    </UniformGrid>
+                                        <Grid Height="10" VerticalAlignment="Center">
+                                            <Line X1="0" Y1="5" X2="111" Y2="5" Stroke="#9333EA" StrokeThickness="2.5" VerticalAlignment="Center"/>
+                                            <Polygon Points="111,1 120,5 111,9" Fill="#9333EA" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- COL 4: Right Cards (HMI/SCADA & OPC DA Classic Clients) -->
+                                <StackPanel Grid.Column="4" VerticalAlignment="Center" Width="185">
+                                    <!-- Card Top: HMI / SCADA -->
+                                    <Border Background="#F0FDF4" BorderBrush="#86EFAC" BorderThickness="1.5" CornerRadius="10" Padding="10,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="32"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Width="26" Height="26" Background="#DCFCE7" CornerRadius="6" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="📱" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="HMI / SCADA (MC)" FontWeight="Bold" FontSize="12" Foreground="#15803D"/>
+                                                <TextBlock Text="EasyBuilder / Ignition / Kepware" FontSize="9" Foreground="#64748B" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Spacing -->
+                                    <Border Height="10"/>
+
+                                    <!-- Card Bottom: OPC DA Classic Clients -->
+                                    <Border Background="#FAF5FF" BorderBrush="#D8B4FE" BorderThickness="1.5" CornerRadius="10" Padding="10,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="32"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Grid.Column="0" Width="26" Height="26" Background="#F3E8FF" CornerRadius="6" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <TextBlock Text="🏭" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="OPC DA Classic Clients" FontWeight="Bold" FontSize="12" Foreground="#7E22CE"/>
+                                                <TextBlock Text="OPC Expert / Matrikon / Kepware" FontSize="9" Foreground="#64748B" Margin="0,1,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
                                 </StackPanel>
-                            </Border>
+                            </Grid>
                         </Grid>
                     </Border>
+                </Grid>
+            </Border>
 
                     <!-- Main Tabs -->
                     <TabControl Grid.Row="2" x:Name="MainTabControl" Background="Transparent" BorderThickness="0">
@@ -347,7 +533,302 @@
                             </StackPanel>
                         </TabItem>
 
-                        <!-- TAB 2: INSPECTOR & ACTIVITY LOG -->
+                        <!-- TAB 2: OPC DA SERVER (CLASSIC COM) -->
+                        <TabItem x:Name="TabOpcDaServer" Style="{StaticResource ModernTabItem}">
+                            <TabItem.Header>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Border Width="7" Height="7" CornerRadius="3.5" Background="#0284C7" Margin="0,0,7,0"/>
+                                    <TextBlock Text="OPC DA Server" FontWeight="Bold"/>
+                                    <TextBlock Text="(Classic COM)" FontSize="11" Foreground="#64748B" Margin="6,0,0,0"/>
+                                </StackPanel>
+                            </TabItem.Header>
+
+                            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                                <StackPanel Margin="0,0,10,0">
+                                    <!-- OPC Server State Control Card -->
+                                    <Border Background="#FFFFFF" CornerRadius="10" Padding="16,12" Margin="0,0,0,10" BorderBrush="#E2E8F0" BorderThickness="1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Server State Info -->
+                                            <StackPanel Grid.Column="0">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,4">
+                                                    <Ellipse x:Name="OpcStatusLed" Width="10" Height="10" Fill="#10B981" Margin="0,0,8,0"/>
+                                                    <TextBlock x:Name="TxtOpcServerStatus" Text="OPC DA SERVER: RUNNING (AUTO-STARTED)" FontSize="13" FontWeight="Bold" Foreground="#047857"/>
+                                                    <Border Background="#F3E8FF" CornerRadius="4" Padding="6,2" Margin="10,0,0,0">
+                                                        <TextBlock Text="Auto-Save ON" FontSize="10" FontWeight="Bold" Foreground="#7C3AED"/>
+                                                    </Border>
+                                                </StackPanel>
+                                                <WrapPanel Margin="0,2,0,0">
+                                                    <TextBlock Text="ProgID: " FontSize="11" Foreground="#64748B" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="NetToGXSim2.OPCServer.DA" FontSize="11" Foreground="#0284C7" FontWeight="Bold" Margin="0,0,14,0"/>
+
+                                                    <TextBlock Text="CLSID: " FontSize="11" Foreground="#64748B" FontWeight="SemiBold"/>
+                                                    <TextBlock Text="{}{D593E2B8-8E3A-4F66-9E4B-8E62C8894DA1}" FontSize="11" Foreground="#64748B" FontFamily="Consolas" Margin="0,0,14,0"/>
+
+                                                    <TextBlock Text="Active Clients: " FontSize="11" Foreground="#64748B" FontWeight="SemiBold"/>
+                                                    <TextBlock x:Name="TxtOpcClientsCount" Text="0" FontSize="11" Foreground="#0F172A" FontWeight="Bold" Margin="0,0,14,0"/>
+
+                                                    <TextBlock Text="Total Tags: " FontSize="11" Foreground="#64748B" FontWeight="SemiBold"/>
+                                                    <TextBlock x:Name="TxtOpcTotalTags" Text="0" FontSize="11" Foreground="#0F172A" FontWeight="Bold"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+
+                                            <!-- Server Actions -->
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <Button x:Name="BtnStartOpcServer" Content="▶ Start Server" Style="{StaticResource ModernButton}" Background="#10B981" Padding="12,6" Margin="0,0,8,0" Visibility="Collapsed" Click="BtnStartOpcServer_Click"/>
+                                                <Button x:Name="BtnStopOpcServer" Content="⏹ Stop Server" Style="{StaticResource ModernButton}" Background="#EF4444" Padding="12,6" Margin="0,0,8,0" Visibility="Visible" Click="BtnStopOpcServer_Click"/>
+                                                <Button x:Name="BtnRegisterOpcServer" Content="Register in Windows" Style="{StaticResource ModernButton}" Background="#64748B" Padding="12,6" Click="BtnRegisterOpcServer_Click"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- OPC DA Client Lifecycle Notice -->
+                                    <Border Background="#FEF2F2" CornerRadius="8" Padding="12,8" Margin="0,0,0,10" BorderBrush="#FCA5A5" BorderThickness="1">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="⚠️" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Column="1" FontSize="11" Foreground="#991B1B" LineHeight="16" TextWrapping="Wrap" VerticalAlignment="Center">
+                                                <Run FontWeight="Bold" Text="OPC Client Lifecycle Notice:"/>
+                                                <Run Text=" If an external OPC DA client (e.g., OPC Expert, Matrikon, Kepware, InTouch, WinCC) is actively connected/polling and NetToGXSim2 is closed, Windows COM will automatically relaunch NetToGXSim2. To exit completely, disconnect or close the OPC DA client first."/>
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- TAG MANAGEMENT WORKSTATION (KEPWARE STYLE) -->
+                                    <Border Background="#FFFFFF" CornerRadius="10" Padding="16,14" BorderBrush="#E2E8F0" BorderThickness="1">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="320"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+
+                                            <!-- Workstation Title & Auto-Save Badge -->
+                                            <Grid Grid.Row="0" Margin="0,0,0,10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Width="8" Height="8" CornerRadius="4" Background="#8B5CF6" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="OPC DA TAG WORKSTATION &amp; ADDRESS MAPPING" FontSize="12" FontWeight="Bold" Foreground="#6D28D9"/>
+                                                    <TextBlock Text="— Auto-saved on add/edit/delete, live linked with GX Simulator 2" FontSize="11" Foreground="#64748B" Margin="8,0,0,0"/>
+                                                </StackPanel>
+                                                <Border Grid.Column="1" Background="#F1F5F9" CornerRadius="4" Padding="8,3" BorderBrush="#E2E8F0" BorderThickness="1" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="TxtTagStoragePath" Text="Storage: opc_tags.json" FontSize="10.5" Foreground="#64748B"/>
+                                                </Border>
+                                            </Grid>
+
+                                            <!-- Action Toolbar -->
+                                            <Border Grid.Row="1" Background="#F8FAFC" CornerRadius="6" Padding="10,6" Margin="0,0,0,10" BorderBrush="#E2E8F0" BorderThickness="1">
+                                                <Grid>
+                                                    <StackPanel Orientation="Horizontal">
+                                                        <Button Content="+ Add Tag" Style="{StaticResource ModernButton}" Background="#0284C7" Padding="12,5" Margin="0,0,8,0" Click="BtnAddOpcTag_Click"/>
+                                                        <Button Content="⚡ Reset Presets" Style="{StaticResource ModernButton}" Background="#64748B" Padding="12,5" Click="BtnResetOpcPresets_Click"/>
+                                                    </StackPanel>
+                                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                                        <Button Content="Export CSV" Style="{StaticResource ModernButton}" Background="#475569" Padding="10,5" Margin="0,0,6,0" Click="BtnExportOpcCsv_Click"/>
+                                                        <Button Content="Import CSV" Style="{StaticResource ModernButton}" Background="#475569" Padding="10,5" Click="BtnImportOpcCsv_Click"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+
+                                            <!-- DataGrid of Tags -->
+                                            <DataGrid x:Name="DgOpcTags" Grid.Row="2"
+                                                      AutoGenerateColumns="False"
+                                                      CanUserAddRows="False"
+                                                      CanUserDeleteRows="False"
+                                                      SelectionMode="Single"
+                                                      HeadersVisibility="Column"
+                                                      GridLinesVisibility="Horizontal"
+                                                      HorizontalGridLinesBrush="#E2E8F0"
+                                                      Background="#FFFFFF"
+                                                      AlternatingRowBackground="#F8FAFC"
+                                                      RowHeight="30"
+                                                      FontSize="12"
+                                                      BorderBrush="#E2E8F0"
+                                                      BorderThickness="1"
+                                                      SelectionChanged="DgOpcTags_SelectionChanged"
+                                                      MouseDoubleClick="DgOpcTags_MouseDoubleClick">
+                                                <DataGrid.Columns>
+                                                    <DataGridCheckBoxColumn Header="Active" Binding="{Binding IsActive, UpdateSourceTrigger=PropertyChanged}" Width="55"/>
+
+                                                    <DataGridTextColumn Header="Tag Name" Binding="{Binding TagName}" Width="160">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                                                <Setter Property="Foreground" Value="#0F172A"/>
+                                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                                <Setter Property="Margin" Value="6,0"/>
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+
+                                                    <DataGridTextColumn Header="PLC Address" Binding="{Binding Address}" Width="110">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                                <Setter Property="FontFamily" Value="Consolas"/>
+                                                                <Setter Property="Foreground" Value="#0284C7"/>
+                                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                                <Setter Property="Margin" Value="6,0"/>
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+
+                                                    <DataGridTextColumn Header="Data Type" Binding="{Binding DataType}" Width="85">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="FontSize" Value="11"/>
+                                                                <Setter Property="Foreground" Value="#475569"/>
+                                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                                <Setter Property="Margin" Value="6,0"/>
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+
+                                                    <DataGridTextColumn Header="Live Value" Binding="{Binding Value}" Width="130">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="FontWeight" Value="Bold"/>
+                                                                <Setter Property="FontFamily" Value="Consolas"/>
+                                                                <Setter Property="Foreground" Value="#047857"/>
+                                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                                <Setter Property="Margin" Value="6,0"/>
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+
+                                                    <DataGridTemplateColumn Header="Quality / Status" Width="120">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
+                                                                    <Border Width="8" Height="8" CornerRadius="4" Margin="0,0,6,0">
+                                                                        <Border.Style>
+                                                                            <Style TargetType="Border">
+                                                                                <Setter Property="Background" Value="#EF4444"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding Quality}" Value="Good">
+                                                                                        <Setter Property="Background" Value="#10B981"/>
+                                                                                    </DataTrigger>
+                                                                                    <DataTrigger Binding="{Binding Quality}" Value="Offline">
+                                                                                        <Setter Property="Background" Value="#94A3B8"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </Border.Style>
+                                                                    </Border>
+                                                                    <TextBlock Text="{Binding Quality}" FontWeight="Bold">
+                                                                        <TextBlock.Style>
+                                                                            <Style TargetType="TextBlock">
+                                                                                <Setter Property="Foreground" Value="#DC2626"/>
+                                                                                <Style.Triggers>
+                                                                                    <DataTrigger Binding="{Binding Quality}" Value="Good">
+                                                                                        <Setter Property="Foreground" Value="#047857"/>
+                                                                                    </DataTrigger>
+                                                                                    <DataTrigger Binding="{Binding Quality}" Value="Offline">
+                                                                                        <Setter Property="Foreground" Value="#64748B"/>
+                                                                                    </DataTrigger>
+                                                                                </Style.Triggers>
+                                                                            </Style>
+                                                                        </TextBlock.Style>
+                                                                    </TextBlock>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+
+                                                    <DataGridTextColumn Header="Last Updated" Binding="{Binding Timestamp, StringFormat='{}{0:HH:mm:ss.fff}'}" Width="110">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="FontFamily" Value="Consolas"/>
+                                                                <Setter Property="FontSize" Value="11"/>
+                                                                <Setter Property="Foreground" Value="#64748B"/>
+                                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                                <Setter Property="Margin" Value="6,0"/>
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+
+                                                    <DataGridTextColumn Header="Description / Comment" Binding="{Binding Description}" Width="*">
+                                                        <DataGridTextColumn.ElementStyle>
+                                                            <Style TargetType="TextBlock">
+                                                                <Setter Property="Foreground" Value="#64748B"/>
+                                                                <Setter Property="VerticalAlignment" Value="Center"/>
+                                                                <Setter Property="Margin" Value="6,0"/>
+                                                            </Style>
+                                                        </DataGridTextColumn.ElementStyle>
+                                                    </DataGridTextColumn>
+
+                                                    <!-- Rightmost Actions Column: Edit & Delete -->
+                                                    <DataGridTemplateColumn Header="Actions" Width="135">
+                                                        <DataGridTemplateColumn.CellTemplate>
+                                                            <DataTemplate>
+                                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                                    <Button Content="Edit"
+                                                                            Style="{StaticResource ModernButton}"
+                                                                            Background="#475569"
+                                                                            Padding="8,2"
+                                                                            FontSize="11"
+                                                                            Margin="0,0,5,0"
+                                                                            Click="BtnRowEditTag_Click"
+                                                                            Tag="{Binding}"
+                                                                            ToolTip="Edit this tag"/>
+                                                                    <Button Content="Delete"
+                                                                            Style="{StaticResource ModernButton}"
+                                                                            Background="#DC2626"
+                                                                            Padding="8,2"
+                                                                            FontSize="11"
+                                                                            Click="BtnRowDeleteTag_Click"
+                                                                            Tag="{Binding}"
+                                                                            ToolTip="Delete this tag"/>
+                                                                </StackPanel>
+                                                            </DataTemplate>
+                                                        </DataGridTemplateColumn.CellTemplate>
+                                                    </DataGridTemplateColumn>
+                                                </DataGrid.Columns>
+                                            </DataGrid>
+
+                                            <!-- Test Value Write Panel -->
+                                            <Border Grid.Row="3" Background="#F1F5F9" CornerRadius="8" Padding="12,8" Margin="0,10,0,0" BorderBrush="#E2E8F0" BorderThickness="1">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="150"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                                                        <TextBlock Text="Write Test to Tag:" FontSize="11" FontWeight="Bold" Foreground="#475569" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                        <TextBlock x:Name="TxtOpcSelectedTag" Text="None (select a row)" FontSize="11" FontWeight="Bold" Foreground="#0284C7" VerticalAlignment="Center"/>
+                                                    </StackPanel>
+
+                                                    <TextBox x:Name="TxtOpcWriteValue" Grid.Column="1" Text="1" Padding="6,4" Background="#FFFFFF" BorderBrush="#CBD5E1" Margin="0,0,8,0" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"/>
+
+                                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <Button Content="Write to PLC" Style="{StaticResource ModernButton}" Background="#0284C7" Padding="12,4" Margin="0,0,6,0" Click="BtnOpcWrite_Click"/>
+                                                        <Button Content="Toggle Bit" Style="{StaticResource ModernButton}" Background="#10B981" Padding="10,4" Click="BtnOpcToggle_Click"/>
+                                                    </StackPanel>
+
+                                                    <TextBlock Grid.Column="3" Text="Tips: When GX Simulator 2 is offline, tags will indicate 'Offline' automatically." FontSize="10" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </TabItem>
+
+                        <!-- TAB 3: INSPECTOR & ACTIVITY LOG -->
                         <TabItem x:Name="TabAdvancedInspector" Style="{StaticResource ModernTabItem}">
                             <TabItem.Header>
                                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -415,259 +896,6 @@
                                     </Grid>
                                 </Border>
                             </Grid>
-                        </TabItem>
-
-                        <!-- TAB 3: WHAT'S NEW -->
-                        <TabItem x:Name="TabWhatsNew" Style="{StaticResource ModernTabItem}">
-                            <TabItem.Header>
-                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                    <Border Width="7" Height="7" CornerRadius="3.5" Background="#2563EB" Margin="0,0,7,0"/>
-                                    <TextBlock Text="What's New" FontWeight="Bold"/>
-                                </StackPanel>
-                            </TabItem.Header>
-
-                            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,12,0,0">
-                                <StackPanel Margin="0,0,10,0">
-                                    <!-- Top Banner Card -->
-                                    <Border Background="#FFFFFF" CornerRadius="12" Padding="20,16" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                        <Grid>
-                                            <Grid.ColumnDefinitions>
-                                                <ColumnDefinition Width="*"/>
-                                                <ColumnDefinition Width="Auto"/>
-                                            </Grid.ColumnDefinitions>
-                                            <StackPanel VerticalAlignment="Center">
-                                                <StackPanel Orientation="Horizontal">
-                                                    <TextBlock Text="Release Notes &amp; Changelog" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
-                                                    <Border Background="#E0F2FE" CornerRadius="6" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
-                                                        <TextBlock Text="Latest: v0.6.0" FontSize="11" FontWeight="Bold" Foreground="#0284C7"/>
-                                                    </Border>
-                                                </StackPanel>
-                                                <TextBlock Text="Discover new features, protocol enhancements, and performance optimizations in NetToGXSim2." FontSize="12" Foreground="#64748B" Margin="0,3,0,0"/>
-                                            </StackPanel>
-                                            <Button Grid.Column="1" Content="🌐 View Releases on GitHub" Style="{StaticResource ModernButton}" Background="#0F172A" Padding="14,6" FontSize="11" VerticalAlignment="Center" Click="BtnViewReleasesGithub_Click"/>
-                                        </Grid>
-                                    </Border>
-
-                                    <!-- Version 0.6.0 Card -->
-                                    <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#BAE6FD" BorderThickness="1.5">
-                                        <StackPanel>
-                                            <Grid Margin="0,0,0,12">
-                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Border Background="#0284C7" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                                        <TextBlock Text="v0.6.0" FontWeight="Bold" FontSize="12" Foreground="White"/>
-                                                    </Border>
-                                                    <TextBlock Text="MC Protocol TCP &amp; UDP Binary Server, Full English Localization &amp; Log Auto-Trimming" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
-                                                    <Border Background="#ECFDF5" CornerRadius="6" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
-                                                        <TextBlock Text="CURRENT" FontWeight="Bold" FontSize="10.5" Foreground="#059669"/>
-                                                    </Border>
-                                                </StackPanel>
-                                                <TextBlock Text="September 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                            </Grid>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="⚡ Native Dual MC TCP &amp; UDP Binary Protocol Servers" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Simultaneous listening on MC TCP Binary and MC UDP Binary ports. Enables seamless, robust connectivity with SCADA, Node-RED, and HMI panels with automatic port conflict handling." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🌐 Full English UI Localization &amp; Documentation" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="All user interface components, tooltips, dialogs, status messages, and documentation have been fully translated into English." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="📜 Enhanced Activity Log with Dedicated Scroll &amp; Auto-Trimming" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Optimized UI layout by removing window-level vertical scrolling, adding dedicated scrolling to the network activity log, and automatically trimming log history when exceeding 500 lines to prevent memory bloat." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
-                                    </Border>
-
-                                    <!-- Version 0.5.4 Card -->
-                                    <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                        <StackPanel>
-                                            <Grid Margin="0,0,0,12">
-                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Border Background="#64748B" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                                        <TextBlock Text="v0.5.4" FontWeight="Bold" FontSize="12" Foreground="White"/>
-                                                    </Border>
-                                                    <TextBlock Text="My Apps Ecosystem Menu &amp; Single-Instance Error Protection" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                                <TextBlock Text="September 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                            </Grid>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🚀 Dedicated &quot;My Apps&quot; Ecosystem Navigation Menu" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Added a direct menu shortcut to Ismail Lowkey's suite of PLC simulators and bridges: Mitsubishi Net To GXsim2, Mitsubishi Net To GXsim3, Omron Net To Cx Sim, and MPS Pneumatic Simulator." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🛡️ Enhanced Single-Instance Error &amp; Focus Alert" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Strictly enforces single application instance execution. Running a duplicate instance automatically brings the existing application window to front and presents an error notification, eliminating COM port conflicts." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
-                                    </Border>
-
-                                    <!-- Version 0.5.3 Card -->
-                                    <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                        <StackPanel>
-                                            <Grid Margin="0,0,0,12">
-                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Border Background="#64748B" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                                        <TextBlock Text="v0.5.3" FontWeight="Bold" FontSize="12" Foreground="White"/>
-                                                    </Border>
-                                                    <TextBlock Text="Single-Instance Application Protection &amp; Auto-Update Polish" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                                <TextBlock Text="September 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                            </Grid>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🛡️ Single-Instance Process Enforcement" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Prevents multiple application instances from opening simultaneously. Running a second instance now automatically restores and brings the existing window to the foreground and shows an alert, preventing port conflicts and COM simulator bus locking." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🔄 Robust GitHub Auto-Updater &amp; Direct Release Links" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Refined update checker with resilient 404 handling, verified release URLs, and modern TLS 1.2/1.3 security headers for smooth background updates." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
-                                    </Border>
-
-                                    <!-- Version 0.5.2 Card -->
-                                    <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                        <StackPanel>
-                                            <Grid Margin="0,0,0,12">
-                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Border Background="#64748B" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                                        <TextBlock Text="v0.5.2" FontWeight="Bold" FontSize="12" Foreground="White"/>
-                                                    </Border>
-                                                    <TextBlock Text="Direct GX Simulator 2 Engine Connection (Zero-Config)" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                                <TextBlock Text="September 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                            </Grid>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🚀 Direct Simulator Engine Probe (No MX Component Setup Required)" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="NetToGXSim2 connects directly to GX Simulator 2 via ActProgType engine interface with automatic CPU detection (FX3U, FX3G, FX3S, FX2N, FX1N, Q Series). No manual logical station configuration in MX Component Utility is required!" FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="⚡ Dual-Protocol MC Server (TCP &amp; UDP Simultaneous)" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Both servers listen on TCP and UDP simultaneously on the exact same port. HMIs configured for UDP (Weintek EasyBuilder Pro, GT Designer, SCADA) connect and exchange frames with zero configuration." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🔄 Background Auto-Update System" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Integrated GitHub release checker alerts you when updates are available and displays real-time update status in the bottom-right status bar." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🛡️ Proactive Port Conflict Detection &amp; Auto-Increment" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Automatically probes TCP and UDP ports at startup and auto-increments to the next free port if occupied." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
-                                    </Border>
-
-                                    <!-- Version 0.3.2 Card -->
-                                    <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                        <StackPanel>
-                                            <Grid Margin="0,0,0,12">
-                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Border Background="#64748B" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                                        <TextBlock Text="v0.3.2" FontWeight="Bold" FontSize="12" Foreground="White"/>
-                                                    </Border>
-                                                    <TextBlock Text="MC Protocol UDP Support &amp; Background Auto-Update" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                                <TextBlock Text="September 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                            </Grid>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="⚡ Dual-Protocol MC Server (TCP &amp; UDP Simultaneous)" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Both servers now listen on TCP and UDP simultaneously on the exact same port. HMIs configured for UDP (such as Weintek EasyBuilder Pro, GT Designer, SCADA) connect and exchange frames without timeout or 'PLC not responding'." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🔄 Background Auto-Update System &amp; Status Bar Indicator" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Checks GitHub releases silently on application startup. If a newer version is found, an interactive update prompt is shown. The bottom-right status bar displays real-time update status ('No update available' or 'Update available')." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="✍️ MC Protocol Random Write Support (Command 0x1402)" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Added full support for Command 0x1402 (scattered bit and word/dword writes), ensuring seamless compatibility with HMI pushbuttons, toggles, and numeric data entry fields." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🛡️ Proactive Port Conflict Detection" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Automatically probes TCP and UDP ports at startup and manual start; increments to the next free port automatically if a conflict is detected." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
-                                    </Border>
-
-                                    <!-- Version 0.3.0 Card -->
-                                    <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                        <StackPanel>
-                                            <Grid Margin="0,0,0,12">
-                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <Border Background="#64748B" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
-                                                        <TextBlock Text="v0.3.0" FontWeight="Bold" FontSize="12" Foreground="White"/>
-                                                    </Border>
-                                                    <TextBlock Text="Memory Mirror Engine &amp; Modern Industrial Dashboard" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
-                                                </StackPanel>
-                                                <TextBlock Text="September 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                            </Grid>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🚀 High-Speed PlcMemoryMirror Architecture" FontWeight="Bold" FontSize="12.5" Foreground="#334155" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Optimized STA COM caching engine allowing high-frequency batch reads with sub-millisecond response times and zero GUI freeze." FontSize="11.5" Foreground="#475569" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🎛️ Digital I/O Rack &amp; Traffic Inspector" FontWeight="Bold" FontSize="12.5" Foreground="#334155" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="Real-time X0-X7 input toggle switches, Y0-Y7 output glow lamps, register inspector, and live protocol packet logging." FontSize="11.5" Foreground="#475569" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-
-                                            <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" BorderBrush="#E2E8F0" BorderThickness="1">
-                                                <StackPanel>
-                                                    <TextBlock Text="🛑 GX Simulator 2 Process Cleaner" FontWeight="Bold" FontSize="12.5" Foreground="#334155" Margin="0,0,0,4"/>
-                                                    <TextBlock Text="One-click termination for lingering SimManager.exe and IOSystem.exe processes without needing Task Manager." FontSize="11.5" Foreground="#475569" TextWrapping="Wrap"/>
-                                                </StackPanel>
-                                            </Border>
-                                        </StackPanel>
-                                    </Border>
-                                </StackPanel>
-                            </ScrollViewer>
                         </TabItem>
                     </TabControl>
         </Grid>

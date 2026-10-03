@@ -1,0 +1,218 @@
+<Window x:Class="NetToGXSim2.Wpf.Views.WhatsNewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="NetToGXSim2 - What's New &amp; Changelog"
+        Height="620" Width="820"
+        WindowStartupLocation="CenterOwner"
+        Background="#F8FAFC"
+        FontFamily="Segoe UI"
+        ResizeMode="CanResizeWithGrip">
+    <Window.Resources>
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#0284C7"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Opacity" Value="0.75"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Header Card -->
+        <Border Grid.Row="0" Background="#FFFFFF" CornerRadius="12" Padding="20,16" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Release Notes &amp; Changelog" FontSize="17" FontWeight="Bold" Foreground="#0F172A"/>
+                        <Border Background="#E0F2FE" CornerRadius="6" Padding="8,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="Latest: v0.7.0" FontSize="11" FontWeight="Bold" Foreground="#0284C7"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="Discover new features, protocol enhancements, and performance optimizations in NetToGXSim2." FontSize="12" Foreground="#64748B" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" Content="🌐 View on GitHub" Style="{StaticResource ModernButton}" Background="#0F172A" Padding="14,6" FontSize="11" VerticalAlignment="Center" Click="BtnViewReleasesGithub_Click"/>
+            </Grid>
+        </Border>
+
+        <!-- Scrollable Release Cards -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,0,0,12">
+            <StackPanel Margin="0,0,8,0">
+                <!-- Version 0.7.0 Card -->
+                <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#BAE6FD" BorderThickness="1.5">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Background="#0284C7" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
+                                    <TextBlock Text="v0.7.0" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                                </Border>
+                                <TextBlock Text="Native OPC DA 2.05a Classic Server, Auto Registry Setup, &amp; Octal Preset Tags" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                <Border Background="#ECFDF5" CornerRadius="6" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                                    <TextBlock Text="CURRENT" FontWeight="Bold" FontSize="10.5" Foreground="#059669"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="October 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="🏛️ Native Built-in OPC DA 2.05a Classic COM Server (ProgID: NetToGXSim2.OPCServer.DA)" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Complete OPC DA 2.05a COM server implementation with full COM Category ID registration (CATID_OPCDAServer20). Enables industry SCADA/HMI/OPC software (OPC Expert, Matrikon, Kepware, AVEVA InTouch, Siemens WinCC) to browse, read, and write simulated Mitsubishi PLC registers in real time." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="⚙️ Automatic Registry Detection &amp; Elevated COM Setup" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Application checks Windows Registry for CLSID/ProgID registration on startup. If unregistered, it automatically triggers elevated COM registration (/regserver) via UAC prompt so users can immediately connect OPC clients without manual command line setup." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="🏷️ Default Octal I/O Tag Presets (X0..X12 &amp; Y0..Y12) with Read/Write Support" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Shipped with preconfigured octal digital input (X0-X7, X10-X12) and output (Y0-Y7, Y10-Y12) tags ready for instantaneous Read &amp; Write operations right out of the box." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="🖥️ Default Maximized Window &amp; Side-by-Side Workflow Architecture Guide" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Enhanced interface layout featuring side-by-side GX Works 2 operation workflow instructions and full data connection architecture diagram, starting in maximized view for optimal multi-monitor monitoring." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Version 0.6.0 Card -->
+                <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Background="#64748B" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
+                                    <TextBlock Text="v0.6.0" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                                </Border>
+                                <TextBlock Text="Dual MC Protocol Server Engine &amp; Strict FX Address Validator" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="October 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="🏛️ Native Built-in OPC DA 2.05a Classic COM Server (ProgID: NetToGXSim2.OPCServer.DA)" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Integrated full OPC DA 2.05a Server with IOPCServer, IOPCItemMgt, IOPCSyncIO, and IConnectionPointContainer (IOPCDataCallback). Allows SCADA/HMI/OPC clients (OPC Expert, Matrikon, Kepware, InTouch, WinCC) to read and write Mitsubishi FX devices directly with cyclic scanning, tag auto-save, and CSV import/export." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="⚡ Native Dual MC TCP &amp; UDP Binary Protocol Servers" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Simultaneous listening on MC TCP Binary and MC UDP Binary ports. Enables seamless, robust connectivity with SCADA, Node-RED, and HMI panels with automatic port conflict handling." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="🛡️ Strict Mitsubishi FX Device Syntax Validator" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Validates all device addresses (X/Y octal bounds, M/S/SM decimal bounds, D/R registers, T/C timers and counters, W/B hex link registers, and bit-of-word dot notation). Strictly prevents saving non-standard addresses." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="📜 Enhanced Activity Log with Dedicated Scroll &amp; Auto-Trimming" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Optimized UI layout by removing window-level vertical scrolling, adding dedicated scrolling to the network activity log, and automatically trimming log history when exceeding 500 lines to prevent memory bloat." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Version 0.5.4 Card -->
+                <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Background="#64748B" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
+                                    <TextBlock Text="v0.5.4" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                                </Border>
+                                <TextBlock Text="My Apps Ecosystem Menu &amp; Single-Instance Error Protection" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="September 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="🚀 Dedicated &quot;My Apps&quot; Ecosystem Navigation Menu" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Added a direct menu shortcut to Ismail Lowkey's suite of PLC simulators and bridges: Mitsubishi Net To GXsim2, Mitsubishi Net To GXsim3, Omron Net To Cx Sim, and MPS Pneumatic Simulator." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="🛡️ Enhanced Single-Instance Error &amp; Focus Alert" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="Strictly enforces single application instance execution. Running a duplicate instance automatically brings the existing application window to front and presents an error notification, eliminating COM port conflicts." FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Version 0.5.2 Card -->
+                <Border Background="#FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,12" BorderBrush="#E2E8F0" BorderThickness="1">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Border Background="#64748B" CornerRadius="6" Padding="8,3" Margin="0,0,10,0">
+                                    <TextBlock Text="v0.5.2" FontWeight="Bold" FontSize="12" Foreground="White"/>
+                                </Border>
+                                <TextBlock Text="Direct GX Simulator 2 Engine Connection (Zero MX Component)" FontSize="14" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="September 2026" FontSize="11" Foreground="#94A3B8" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <Border Background="#F8FAFC" CornerRadius="8" Padding="14,12" Margin="0,0,0,8" BorderBrush="#E2E8F0" BorderThickness="1">
+                            <StackPanel>
+                                <TextBlock Text="🚀 Direct Simulator Process Memory Engine" FontWeight="Bold" FontSize="12.5" Foreground="#0284C7" Margin="0,0,0,4"/>
+                                <TextBlock Text="NetToGXSim2 connects directly to GX Simulator 2 process memory with automatic CPU detection (FX3U, FX3G, FX3S, Q Series) via dynamic Master Pointer 0x0051DFAC. No manual logical station configuration in MX Component Utility is required!" FontSize="11.5" Foreground="#334155" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Bottom Action Bar -->
+        <Border Grid.Row="2" Background="#FFFFFF" CornerRadius="10" Padding="14,10" BorderBrush="#E2E8F0" BorderThickness="1">
+            <Grid>
+                <TextBlock Text="NetToGXSim2 by Ismail Lowkey" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center"/>
+                <Button Content="Close" Style="{StaticResource ModernButton}" Background="#64748B" Padding="20,6" HorizontalAlignment="Right" Click="BtnClose_Click"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

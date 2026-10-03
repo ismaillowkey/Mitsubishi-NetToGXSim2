@@ -133,7 +133,7 @@ namespace NetToGXSim2.Core
 
                 IsConnected = false;
                 ConnectedEngineName = string.Empty;
-                LastError = "Could not connect to GX Simulator 2. Make sure simulation is running in GX Works 2 / SimManager.";
+                LastError = "Could not connect to GX Simulator 2. Make sure simulation is running in GX Works 2 (Debug -> Start/Stop Simulation).";
                 if (LogMessage != null) LogMessage("[WARNING] " + LastError);
                 if (ConnectionStateChanged != null) ConnectionStateChanged(false);
                 return false;

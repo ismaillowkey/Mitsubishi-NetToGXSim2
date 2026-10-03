@@ -49,6 +49,42 @@ namespace NetToGXSim2.Wpf
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            // Initialize COM Security early for out-of-process COM / OPC DA Classic clients
+            NetToGXSim2.Core.OpcRegistryHelper.InitializeComSecurity();
+
+            bool isComEmbedding = false;
+            if (e.Args != null && e.Args.Length > 0)
+            {
+                foreach (var a in e.Args)
+                {
+                    string lower = a.ToLowerInvariant();
+                    if (lower.Contains("embedding") || lower.Contains("automation"))
+                    {
+                        isComEmbedding = true;
+                        break;
+                    }
+                }
+            }
+
+            // Handle COM Registration CLI arguments (/regserver, /unregserver) without GUI
+            if (e.Args != null && e.Args.Length > 0)
+            {
+                string arg = e.Args[0].ToLowerInvariant();
+                if (arg == "/regserver" || arg == "-regserver" || arg == "--register-opc" || arg == "/register")
+                {
+                    string exe = NetToGXSim2.Core.OpcRegistryHelper.ResolveCurrentExe(System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName ?? "");
+                    NetToGXSim2.Core.OpcRegistryHelper.RegisterServer(exe, out _);
+                    Shutdown(0);
+                    return;
+                }
+                if (arg == "/unregserver" || arg == "-unregserver" || arg == "--unregister-opc" || arg == "/unregister")
+                {
+                    NetToGXSim2.Core.OpcRegistryHelper.UnregisterServer(out _);
+                    Shutdown(0);
+                    return;
+                }
+            }
+
             try
             {
                 _mutex = new Mutex(true, MutexName, out _isPrimaryInstance);
@@ -77,6 +113,12 @@ namespace NetToGXSim2.Wpf
 
             if (!_isPrimaryInstance)
             {
+                if (isComEmbedding)
+                {
+                    Shutdown(0);
+                    return;
+                }
+
                 BringExistingInstanceToFront();
 
                 MessageBox.Show(
@@ -91,8 +133,66 @@ namespace NetToGXSim2.Wpf
 
             base.OnStartup(e);
 
+            // Auto-detect if OPC DA Server is already in registry; if not, auto-add into registry!
+            EnsureOpcServerRegistered();
+
             var mainWindow = new Views.MainWindow();
             mainWindow.Show();
+        }
+
+        private static void EnsureOpcServerRegistered()
+        {
+            try
+            {
+                string currentExe = NetToGXSim2.Core.OpcRegistryHelper.ResolveCurrentExe(System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName ?? "");
+                if (string.IsNullOrEmpty(currentExe) || !System.IO.File.Exists(currentExe))
+                    return;
+
+                // Check if already registered in Windows HKLM with correct path
+                if (NetToGXSim2.Core.OpcRegistryHelper.IsRegisteredInHklm(currentExe))
+                    return;
+
+                // Not registered or path changed: Auto-add to registry!
+                bool isAdmin = false;
+                try
+                {
+                    using (var identity = System.Security.Principal.WindowsIdentity.GetCurrent())
+                    {
+                        var principal = new System.Security.Principal.WindowsPrincipal(identity);
+                        isAdmin = principal.IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+                    }
+                }
+                catch { }
+
+                if (isAdmin)
+                {
+                    // Running as Administrator, directly register into HKLM
+                    NetToGXSim2.Core.OpcRegistryHelper.RegisterServer(currentExe, out _);
+                }
+                else
+                {
+                    // Not running as Administrator, prompt UAC elevation once so HKLM gets registered
+                    try
+                    {
+                        var psi = new ProcessStartInfo
+                        {
+                            FileName = currentExe,
+                            Arguments = "/regserver",
+                            Verb = "runas",
+                            UseShellExecute = true,
+                            WindowStyle = ProcessWindowStyle.Hidden
+                        };
+                        var proc = Process.Start(psi);
+                        proc?.WaitForExit(5000);
+                    }
+                    catch
+                    {
+                        // Fallback to current user registry if UAC prompt was dismissed
+                        NetToGXSim2.Core.OpcRegistryHelper.RegisterServer(currentExe, out _);
+                    }
+                }
+            }
+            catch { }
         }
 
         private static void BringExistingInstanceToFront()
