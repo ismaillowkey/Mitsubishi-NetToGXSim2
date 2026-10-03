@@ -7,6 +7,7 @@
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.7.2-purple.svg)]()
 [![Target](https://img.shields.io/badge/Target-MELSOFT%20GX%20Simulator%202-red.svg)]()
 [![Protocol](https://img.shields.io/badge/Protocol-MC%20Protocol%20(3E%20%26%201E%20TCP%2FUDP)-green.svg)]()
+[![OPC](https://img.shields.io/badge/OPC%20DA-2.05a%20Classic%20Server-7E22CE.svg)]()
 [![License](https://img.shields.io/badge/License-MIT-lightgrey.svg)]()
 
 ---
@@ -23,9 +24,23 @@ Download the latest installer package from the [GitHub Releases](https://github.
 
 ## 📖 Overview
 
-**NetToGXSim2** is a lightweight, high-performance bridge application that connects **Mitsubishi GX Simulator 2** (the simulation engine bundled with **GX Works 2**) directly to external Ethernet networks via the standard **MELSEC Communication (MC) Protocol (TCP & UDP)**.
+**NetToGXSim2** is a lightweight, high-performance bridge application that connects **Mitsubishi GX Simulator 2** (the simulation engine bundled with **GX Works 2**) directly to external networks. It acts as both a **MELSEC Communication (MC) Protocol server (TCP & UDP)** and a built-in **OPC DA 2.05a Classic Server**.
 
-Traditionally, Mitsubishi's GX Simulator 2 runs only as an isolated local COM process (`SimManager.exe`), making it impossible for external HMIs, SCADA packages, or IoT gateways to communicate with the simulated PLC without physical hardware. **NetToGXSim2** removes this limitation by communicating directly with the simulator engine (**Zero-Configuration**, no MX Component utility setup needed) and hosting dual Ethernet TCP/UDP servers that translate MC Protocol requests into simulator memory reads/writes with sub-millisecond response times.
+Traditionally, Mitsubishi's GX Simulator 2 runs only as an isolated local process (`SimManager.exe`), making it impossible for external HMIs, SCADA packages, or IoT gateways to communicate with the simulated PLC without physical hardware. **NetToGXSim2** removes this limitation by reading and writing the simulator's process memory directly (**Zero-Configuration**, no MX Component dependency) and exposing that data over MC Protocol and OPC DA with sub-millisecond response times.
+
+---
+
+## 🖼 Screenshots
+
+### I/O Rack & Data Connection Architecture
+Workflow guide, live architecture diagram, and interactive X/Y I/O rack.
+
+![I/O Rack and architecture](picture/screenshot_1.jpg)
+
+### OPC DA Server & Tag Workstation
+Built-in OPC DA 2.05a server with live tag table (`X0..X12`, `Y0..Y12` presets, Read/Write), CSV import/export, and auto-save.
+
+![OPC DA Server tag workstation](picture/screenshot_2.jpg)
 
 ---
 
@@ -36,26 +51,26 @@ Traditionally, Mitsubishi's GX Simulator 2 runs only as an isolated local COM pr
 │                    Mitsubishi GX Works 2                    │
 │                      (Ladder Program)                       │
 └──────────────────────────────┬──────────────────────────────┘
-                               │ Virtual COM Bus
+                               │ Debug → Start/Stop Simulation
 ┌──────────────────────────────▼──────────────────────────────┐
 │                    GX Simulator 2 Engine                    │
-│             (SimManager.exe / Virtual FX CPU)               │
+│              (FXSimRun2.exe / Virtual FX CPU)               │
 └──────────────────────────────┬──────────────────────────────┘
-                               │ Direct COM Engine Interface (ActProgType / ActUtlType)
+                               │ Direct Process Memory Access (Zero MX Component)
 ┌──────────────────────────────▼──────────────────────────────┐
-│                  NetToGXSim2                                │
-│  ┌─────────────────────────┐     ┌────────────────────────┐ │
-│  │   MC TCP/UDP Server 1   │     │   MC TCP/UDP Server 2  │ │
-│  │   (Default: Port 5001)  │     │   (Default: Port 6000) │ │
-│  └────────────┬────────────┘     └───────────┬────────────┘ │
-└───────────────┼──────────────────────────────┼──────────────┘
-                │ Ethernet TCP / UDP (MC Protocol)
-    ┌───────────┴──────────┬───────────────────┴───────────┐
-    │                      │                               │
-┌───▼─────────────┐ ┌──────▼───────────────┐ ┌─────────────▼───┐
-│  Weintek HMI    │ │    SCADA / Node-RED   │ │  Python / C# /  │
-│ (EasyBuilder)   │ │  (Ignition, VTScada) │ │ OPC-UA Server   │
-└─────────────────┘ └──────────────────────┘ └─────────────────┘
+│                         NetToGXSim2                         │
+│  ┌───────────────────────────┐   ┌────────────────────────┐ │
+│  │  MC Protocol TCP/UDP      │   │  OPC DA 2.05a Classic  │ │
+│  │  (Port 5000 / 6000)       │   │  (COM Server)          │ │
+│  └─────────────┬─────────────┘   └───────────┬────────────┘ │
+└────────────────┼─────────────────────────────┼──────────────┘
+                 │ Ethernet TCP / UDP          │ COM / DCOM
+      ┌──────────┴──────────┐        ┌─────────┴─────────────┐
+      │                     │        │                       │
+┌─────▼───────────┐ ┌───────▼──────┐ ┌▼──────────────────────┐
+│  Weintek / HMI  │ │ SCADA / Node │ │ OPC Expert / Matrikon │
+│  (EasyBuilder)  │ │ -RED / Python│ │ Kepware / InTouch     │
+└─────────────────┘ └──────────────┘ └───────────────────────┘
 ```
 
 ---
@@ -63,9 +78,14 @@ Traditionally, Mitsubishi's GX Simulator 2 runs only as an isolated local COM pr
 ## ✨ Features
 
 - **Direct Simulator Connection (Zero-Configuration)**:
-  - Connects directly to the GX Simulator 2 engine via `ActProgType` without requiring manual Logical Station configuration in MX Component Utility.
-  - Automatic probing and detection for FX Series (`FX3U`, `FX3G`, `FX3S`, `FX2N`, `FX1N`, `FX0N`) and Q Series (`Q00J`, `Q00`, `Q01`, `Q02`).
-  - Automatic fallback to `ActUtlType` station scanning if needed.
+  - Reads and writes GX Simulator 2 process memory directly — no MX Component, no Logical Station setup, no COM DLL registration for the simulator link.
+  - Automatic CPU detection for FX Series (`FX3U`, `FX3G`, `FX3S`) and Q Series.
+
+- **Built-in OPC DA 2.05a Classic Server** (ProgID `NetToGXSim2.OPCServer.DA`):
+  - Lets SCADA/HMI/OPC clients (OPC Expert, Matrikon, Kepware, InTouch, WinCC) read and write Mitsubishi FX devices directly.
+  - **Tag Workstation**: add/edit/delete tags, CSV import/export, auto-save to `opc_tags.json`, live values and quality.
+  - Default presets: octal inputs `X0..X12` and outputs `Y0..Y12` with Read/Write support.
+  - **Auto registry setup**: on startup the app checks whether the server is registered and registers it automatically (UAC prompt when needed), so the installer works on any PC.
 
 - **Dual Simultaneous TCP & UDP MC Servers**:
   - **Server 1**: Default port 5000 (auto-increments to 5001 if port 5000 is occupied). Started automatically at launch.
@@ -111,7 +131,7 @@ Traditionally, Mitsubishi's GX Simulator 2 runs only as an isolated local COM pr
 | **Operating System** | Windows 7 / 8 / 10 / 11 (32-bit or 64-bit) |
 | **Runtime** | .NET Framework 4.7.2 or higher |
 | **PLC Software** | Mitsubishi **GX Works 2** (with GX Simulator 2 installed) |
-| **COM Components** | MELSOFT Communication Library (`ActProgType` / `ActUtlType`) |
+| **Privileges** | Administrator (UAC) only for the one-time OPC DA COM registration |
 
 > [!IMPORTANT]
 > **GX Simulator 2 vs GX Simulator 3:**  
@@ -180,9 +200,13 @@ mc.batchwrite_wordunits(headdevice="D0", values=[1234])
 - **Cause**: Port 5000 is reserved or actively listened on by Windows system services (`svchost.exe` / IP Helper & SSDP).
 - **Behavior**: This is normal and expected. NetToGXSim2 automatically detects this conflict and increments to port 5001 to prevent connection timeouts. Simply configure your HMI/client to port `5001`.
 
-### 3. "ActUtlType COM component not registered"
-- **Cause**: Mitsubishi MELSOFT communication libraries are not installed or are 64-bit only without 32-bit COM registration.
-- **Solution**: Re-run the GX Works 2 installer or ensure the 32-bit MELSOFT Environment files (`EnvMEL`) are installed.
+### 3. OPC client cannot find "NetToGXSim2.OPCServer.DA"
+- **Cause**: The OPC DA COM server is not registered on this PC (registration needs Administrator rights).
+- **Solution**: Launch NetToGXSim2 and approve the UAC prompt, or open the **OPC DA Server** tab and click **Register in Windows**.
+
+### 4. NetToGXSim2 reopens after closing
+- **Cause**: An OPC DA client is still connected, so Windows COM relaunches the server.
+- **Solution**: Disconnect or close the OPC DA client first, then exit NetToGXSim2.
 
 ---
 

@@ -1,4 +1,4 @@
-<Window x:Class="NetToGXSim2.Wpf.Views.MainWindow"
+﻿<Window x:Class="NetToGXSim2.Wpf.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -224,7 +224,7 @@
                         <!-- Step 1 -->
                         <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,4.5" Margin="0,0,0,5">
                             <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="#1E293B">
-                                <Run Text="1. Open " FontWeight="SemiBold" Foreground="#0284C7"/><Run Text="GX Work 2, create project with "/><Run Text="FX3U" FontWeight="Bold"/><Run Text="."/>
+                                <Run Text="1. Open " FontWeight="SemiBold" Foreground="#0284C7"/><Run Text="GX Works 2, create project with "/><Run Text="FX3U" FontWeight="Bold"/><Run Text="."/>
                             </TextBlock>
                         </Border>
 
@@ -238,21 +238,21 @@
                         <!-- Step 3 -->
                         <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,4.5" Margin="0,0,0,5">
                             <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="#1E293B">
-                                <Run Text="3. Menu " FontWeight="SemiBold" Foreground="#0284C7"/><Run Text="Debug" FontWeight="Bold" Foreground="#0284C7"/><Run Text=" ➔ "/><Run Text="Start/Stop Simulation" FontWeight="Bold" Foreground="#0284C7"/><Run Text="."/>
+                                <Run Text="3. In menu tab "/><Run Text="Debug" FontWeight="Bold" Foreground="#0284C7"/><Run Text=", click "/><Run Text="Start/Stop Simulation" FontWeight="Bold" Foreground="#0284C7"/><Run Text="."/>
                             </TextBlock>
                         </Border>
 
                         <!-- Step 4 -->
                         <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,4.5" Margin="0,0,0,5">
                             <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="#16A34A" FontWeight="SemiBold">
-                                <Run Text="4. NetToGXSim2 " Foreground="#16A34A"/><Run Text="already connected." FontWeight="Bold" Foreground="#16A34A"/>
+                                <Run Text="4. NetToGXSim2 " Foreground="#16A34A"/><Run Text="auto-connects to simulator." FontWeight="Bold" Foreground="#16A34A"/>
                             </TextBlock>
                         </Border>
 
                         <!-- Step 5 -->
                         <Border Background="White" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="6" Padding="8,4.5">
                             <TextBlock TextWrapping="Wrap" FontSize="10.5" Foreground="#1E293B">
-                                <Run Text="5. Edit ladder: " FontWeight="SemiBold" Foreground="#D97706"/><Run Text="stop simulator" FontWeight="Bold" Foreground="#DC2626"/><Run Text=", edit &amp; "/><Run Text="start simulator" FontWeight="Bold" Foreground="#0284C7"/><Run Text=" again."/>
+                                <Run Text="5. When changing ladder: " FontWeight="SemiBold" Foreground="#D97706"/><Run Text="stop simulator" FontWeight="Bold" Foreground="#DC2626"/><Run Text=", edit ladder, and "/><Run Text="start simulator" FontWeight="Bold" Foreground="#0284C7"/><Run Text=" again."/>
                             </TextBlock>
                         </Border>
                     </StackPanel>

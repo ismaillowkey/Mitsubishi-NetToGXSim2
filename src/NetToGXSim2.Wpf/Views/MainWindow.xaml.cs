@@ -687,9 +687,11 @@ namespace NetToGXSim2.Wpf.Views
                 "   • MC TCP Binary: Default port 5000 / 5001\n" +
                 "   • MC UDP Binary: Default port 6000\n" +
                 "   • OPC DA 2.05a Classic COM: ProgID NetToGXSim2.OPCServer.DA\n\n" +
-                "5. Digital I/O Testing:\n" +
+                "5. Features & Tools:\n" +
                 "   • Tab 'I/O Rack': Toggle inputs X0-X7 and monitor outputs Y0-Y7 in real time.\n" +
-                "   • Tab 'OPC DA Server': Manage tag items and test live reads/writes.",
+                "   • Tab 'OPC DA Server': Manage tag items and test live reads/writes.\n" +
+                "   • Tab 'Inspector & Traffic Log': Inspect any device address and monitor traffic.\n" +
+                "   • Menu 'What's New': Release notes and changelog.",
                 "NetToGXSim2 User Guide", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
